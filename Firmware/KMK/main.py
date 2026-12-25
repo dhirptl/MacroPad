@@ -16,18 +16,17 @@ from kmk.extensions.media_keys import MediaKeys
 keyboard = KMKKeyboard()
 keyboard.extensions.append(MediaKeys())
 
-# --- 2. PIN DEFINITIONS (Check these against your final soldering!) ---
-# Based on your schematic:
-# Switches are on A0, A1, A2, A3
-SWITCH_PINS = [board.A0, board.A1, board.A2, board.A3]
+# --- 2. PIN DEFINITIONS (match the schematic and pcb layout) ---
+# Switches SW1-SW4: D6 (GPIO0/TX), D7 (GPIO1/RX), D8 (GPIO2/SCK), D9 (GPIO4/MISO)
+SWITCH_PINS = [board.D6, board.D7, board.D8, board.D9]
 
-# Encoders (Verify which pin is A/B for your specific wiring)
-# Left Encoder: Pins D6 (TX) and D7 (RX)
-# Right Encoder: Pins D8 (SCK) and D9 (MISO)
-ENCODER_PINS = [
-    (board.D6, board.D7), 
-    (board.D8, board.D9)
-]
+# Encoders as (pad A, pad B, button). The push switches aren't wired to a GPIO.
+# Left encoder (SW5):  A = A3 (GPIO29), B = A2 (GPIO28)
+# Right encoder (SW6): A = A1 (GPIO27), B = A0 (GPIO26)
+ENCODER_PINS = (
+    (board.A3, board.A2, None),
+    (board.A1, board.A0, None),
+)
 
 # LED Pin (MOSI/D10)
 LED_PIN = board.D10
@@ -87,21 +86,22 @@ text_area = label.Label(terminalio.FONT, text="DHIR MACROPAD", color=0xFFFFFF, x
 splash.append(text_area)
 
 # --- 7. KEYMAP ---
-# Define what the keys do
-# Switches: 4 keys
-# Encoders: 2 encoders (CW, CCW) -> 4 actions map
+# Only the 4 switches go in the keymap; the encoders have their own map below.
 
 keyboard.keymap = [
     [
         # Switch 1, 2, 3, 4
         KC.A, KC.B, KC.C, KC.D,
-        
-        # Encoder 1 (Left) - Rot Left, Rot Right
-        KC.VOLU, KC.VOLD,
-        
-        # Encoder 2 (Right) - Rot Left, Rot Right
-        KC.PGUP, KC.PGDN
     ]
+]
+
+# One entry per layer, in ENCODER_PINS order: (turn left, turn right, button).
+# If a knob turns out backwards, swap its first two keys.
+encoder_handler.map = [
+    (
+        (KC.VOLU, KC.VOLD, KC.NO),  # left encoder
+        (KC.PGUP, KC.PGDN, KC.NO),  # right encoder
+    ),
 ]
 
 if __name__ == '__main__':
