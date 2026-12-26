@@ -2,6 +2,9 @@
 ![Render](render_caseoff_screenshot.png)
 
 A custom 4-key macropad with 2 rotary encoders and an OLED display, powered by the Seeed XIAO RP2040. Designed with KiCad, Fusion360 and VsCode
+
+To set up the board, see the [setup guide](Firmware/KMK/SETUP.md).
+
 ## Bill of Materials (BOM)
 * 1x Seeed XIAO RP2040
 * 4x Cherry MX-style Switches
