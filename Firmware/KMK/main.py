@@ -99,8 +99,8 @@ keyboard.keymap = [
 # If a knob turns out backwards, swap its first two keys.
 encoder_handler.map = [
     (
-        (KC.VOLU, KC.VOLD, KC.NO),  # left encoder
-        (KC.PGUP, KC.PGDN, KC.NO),  # right encoder
+        (KC.VOLD, KC.VOLU, KC.NO),  # left encoder: right turn is volume up
+        (KC.PGUP, KC.PGDN, KC.NO),  # right encoder: right turn is page down
     ),
 ]
 
